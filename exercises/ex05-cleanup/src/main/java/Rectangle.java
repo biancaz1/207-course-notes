@@ -38,10 +38,6 @@ public class Rectangle {
      * @return true if this rectangle has a greater area than other
      */
     public boolean isLargerThan(Rectangle other){
-        if (area() > other.area()) {
-            return true;
-        } else {
-            return false;
-        }
+        return area() > other.area();
     }
 }
