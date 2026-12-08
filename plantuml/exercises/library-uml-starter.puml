@@ -30,10 +30,18 @@ abstract class Item {
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
 
-class BorrowableItem {
+class Book {
     - loanPeriod : int
     - available : boolean
-    + isOnLoan() : boolean
+    + onLoan() : boolean
+    + getLoanPeriod() : int
+    + borrow() : void
+}
+
+class DVD {
+    - loanPeriod : int
+    - available : boolean
+    + onLoan() : boolean
     + getLoanPeriod() : int
     + borrow() : void
 }
@@ -41,6 +49,11 @@ class BorrowableItem {
 ' TODO: reference-only items cannot be borrowed at all. Decide how to say that
 '       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
 '       only some items realize?
+interface Borrowable {
+    + onLoan() : boolean
+    + getLoadPeriod() : int
+    + borrow() : void
+}
 
 class ReferenceOnly {
     + getTitle() : String
@@ -71,6 +84,9 @@ class Hold {
 
 ' TODO: add the arrows between all of your types.
 
-Item <|--BorrowableItem
+Item <|--Book
+Item <|-- DVD
 Item <|-- ReferenceOnly
+Borrowable <|.. Book
+Borrowable <|.. DVD
 @enduml
